@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-xl mx-auto mt-12 bg-white p-8 rounded-2xl shadow-lg">
+  
+  <!-- Title -->
+  <h2 class="text-2xl font-bold text-blue-600 text-center mb-6">
+    {% if object %} ✏️ Update Product {% else %} ➕ Add New Product {% endif %}
+  </h2>
+
+  <!-- Custom CSS to style form.as_p -->
+  <style>
+    form p {
+      margin-bottom: 1.25rem; /* spacing between fields */
+    }
+
+    form label {
+      display: block;
+      font-weight: 600;
+      color: #374151; /* gray-700 */
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    form input,
+    form textarea,
+    form select {
+      width: 100%;
+      padding: 0.5rem 1rem;
+      border: 1px solid #d1d5db; /* gray-300 */
+      border-radius: 0.5rem;
+      background: #fff;
+      transition: all 0.2s ease;
+    }
+
+    form input:focus,
+    form textarea:focus,
+    form select:focus {
+      outline: none;
+      border-color: #3b82f6; /* blue-500 */
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4); /* focus ring */
+    }
+  </style>
+
+  <!-- Form -->
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <!-- Submit Button -->
+    <button type="submit"
+            class="w-full bg-blue-600 text-white font-semibold py-3 rounded-lg shadow-md 
+                   hover:bg-blue-700 hover:shadow-lg transform hover:scale-105 transition duration-300">
+      {% if object %} 💾 Save Changes {% else %} 🚀 Add Product {% endif %}
+    </button>
+  </form>
+</div>
+{% endblock content %}

@@ -1,0 +1,78 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MyShop</title>
+  <script src="https://cdn.tailwindcss.com"></script> 
+</head>
+<body class="bg-gray-50 text-gray-900 flex flex-col min-h-screen">
+
+  <!-- 🌟 Navbar -->
+  <nav class="bg-white shadow-md fixed w-full z-20 top-0 left-0 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16 items-center">
+        
+        <!-- Logo -->
+        <div class="flex items-center space-x-4">
+          <a href="{% url 'showallproducts' %}" class="text-lg font-bold text-blue-600 hover:text-blue-700 transition">MyShop</a>
+          {% if user.is_authenticated %}
+            <a href="{% url 'addproduct' %}" class="px-3 py-1 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition">+ Add Product</a>
+          {% endif %}
+        </div>
+
+        <!-- Search Box -->
+        {% if user.is_authenticated %}
+        <form method="get" action="{% url 'searchbar' %}" class="hidden md:flex flex-1 mx-6">
+          <input type="text" name="q" placeholder="Search products..."
+            class="w-full px-4 py-2 rounded-l-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-r-lg hover:bg-blue-700 transition">Search</button>
+        </form>
+        {% endif %}
+
+        <!-- Auth Buttons -->
+        <div class="hidden md:flex items-center space-x-4">
+          {% if user.is_authenticated %}
+            <!-- 👇 Greeting with username -->
+            <span class="text-gray-800 font-semibold">Hi, {{ user.username }}!</span>
+
+            <a href="{% url 'profile' %}" class="px-4 py-2 rounded-lg border border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white transition">Profile</a>
+            <form method="post" action="{% url 'logout' %}" class="inline">
+              {% csrf_token %}
+              <button type="submit" class="px-4 py-2 rounded-lg border border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white transition">Logout</button>
+            </form>
+          {% else %}
+            <a href="{% url 'login' %}" class="px-4 py-2 rounded-lg border border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white transition">Login</a>
+            <a href="{% url 'register' %}" class="px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition">Register</a>
+          {% endif %}
+        </div>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- 🏞️ Hero Section -->
+  <section class="relative bg-cover bg-center h-[50vh] flex items-center justify-center" 
+    style="background-image: url('https://picsum.photos/1600/800');">
+      <div class="bg-black/50 absolute inset-0"></div>
+      <div class="relative z-10 text-center text-white px-6 animate-fadeIn">
+          <h1 class="text-4xl md:text-6xl font-extrabold mb-4 animate-slideDown">
+              Welcome to <span class="text-blue-400">MyShop</span>
+          </h1>
+          <p class="text-lg md:text-xl mb-6 max-w-2xl mx-auto animate-slideUp">
+            Discover amazing products at unbeatable prices, tailored just for you.
+          </p>
+          <a href="{% url 'showallproducts' %}" class="px-6 py-3 bg-blue-600 rounded-lg text-lg font-semibold hover:bg-blue-700 transition transform hover:scale-105 animate-bounce-slow">
+         Shop Now
+      </a>
+    </div>
+  </section>
+
+  <!-- 📦 Main Content -->
+  <main class="flex-1 mt-8 px-4">
+    {% block content %}
+    {% endblock content %}
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,80 @@
+
+{% extends 'base.html' %}
+
+
+{% block content %}
+  
+<div class="max-w-7xl mx-auto px-6 py-10">
+  <h2 class="text-2xl font-bold mb-6 text-gray-800">Our Products</h2>
+
+  <!-- Product Grid -->
+  <div class="grid gap-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+    
+    <!-- Product Card -->
+     {% if products %}
+       
+     {% for product in products %} 
+      
+    <div class="bg-white shadow-md rounded-xl overflow-hidden transform hover:scale-105 hover:shadow-xl transition duration-300">
+      <img src="{{product.image.url}}" alt="{{product.name}}" class="w-full h-56 object-cover">
+      <div class="p-4">
+        <h3 class="text-lg font-bold mb-2">{{product.name}}</h3>
+        <p class="text-gray-600 mb-3">{{product.description}}</p>
+        <div class="flex justify-between items-center">
+          <span class="text-blue-600 font-semibold text-lg">${{product.price}}</span>
+          <a href="{% url 'productdetails' product.pk %}" class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">Details</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+    
+    {% else %}
+      <p class="text-gray-600">No products available at the moment. Please check back later.</p>
+    {% endif %}
+
+  </div>
+
+    <!-- Always show paginator below products -->
+    <div class="flex justify-center mt-8">
+      <nav class="inline-flex items-center space-x-2" aria-label="Pagination">
+        <!-- Previous -->
+        {% if products.has_previous %}
+          <a href="?page={{ products.previous_page_number }}"
+             class="px-3 py-1 rounded-md border border-gray-300 text-gray-500 hover:bg-gray-100 hover:text-gray-700 transition duration-200 ease-in-out">
+            &laquo;
+          </a>
+        {% else %}
+          <span class="px-3 py-1 rounded-md border border-gray-200 text-gray-300 bg-gray-50 cursor-not-allowed">
+            &laquo;
+          </span>
+        {% endif %}
+
+        <!-- Page Numbers -->
+        {% for num in products.paginator.page_range %}
+          {% if num == products.number %}
+            <span class="px-3 py-1 rounded-md border border-gray-300 bg-indigo-500 text-white font-semibold shadow transition duration-200 ease-in-out">
+              {{ num }}
+            </span>
+          {% elif num > products.number|add:'-3' and num < products.number|add:'3' %}
+            <a href="?page={{ num }}"
+               class="px-3 py-1 rounded-md border border-gray-300 text-gray-600 hover:bg-indigo-100 hover:text-indigo-600 transition duration-200 ease-in-out">
+              {{ num }}
+            </a>
+          {% endif %}
+        {% endfor %}
+
+        <!-- Next -->
+        {% if products.has_next %}
+          <a href="?page={{ products.next_page_number }}"
+             class="px-3 py-1 rounded-md border border-gray-300 text-gray-500 hover:bg-gray-100 hover:text-gray-700 transition duration-200 ease-in-out">
+            &raquo;
+          </a>
+        {% else %}
+          <span class="px-3 py-1 rounded-md border border-gray-200 text-gray-300 bg-gray-50 cursor-not-allowed">
+            &raquo;
+          </span>
+        {% endif %}
+      </nav>
+    </div>
+{% endblock content %}
+  

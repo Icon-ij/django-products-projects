@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+  /* Main form container */
+  .form-container {
+    max-width: 400px;
+    width: 100%;
+    background-color: white;
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border: 1px solid #e5e7eb; /* gray-200 */
+  }
+
+  /* Input fields */
+  .form-container input, 
+  .form-container select, 
+  .form-container textarea {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    margin-bottom: 1rem;
+    border: 1px solid #d1d5db; /* gray-300 */
+    border-radius: 0.5rem;
+    background-color: #f9fafb;
+    transition: all 0.2s ease;
+  }
+
+  .form-container input:focus, 
+  .form-container select:focus, 
+  .form-container textarea:focus {
+    outline: none;
+    border-color: #3b82f6; /* blue-500 */
+    box-shadow: 0 0 0 2px rgba(59,130,246,0.3);
+    background-color: #ffffff;
+  }
+
+  /* Buttons */
+  .form-container button {
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(to right, #0ea5e9, #6366f1); /* sky-500 to indigo-600 */
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .form-container button:hover {
+    background: linear-gradient(to right, #0284c7, #4f46e5); /* darker on hover */
+  }
+
+  /* Django form errors */
+  .form-container .errorlist {
+    color: #b91c1c;
+    margin-bottom: 0.5rem;
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .form-container label {
+    font-weight: 500;
+    display: block;
+    margin-bottom: 0.25rem;
+    color: #374151; /* gray-700 */
+  }
+</style>
+
+
+<div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 px-4">
+  <div class="form-container">
+    <h2 class="text-3xl font-bold text-center text-gray-800 mb-6">Login</h2>
+
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Login</button>
+    </form>
+
+    <p class="mt-6 text-center text-gray-600">
+      Don't have an account? 
+      <a href="{% url 'register' %}" class="text-sky-600 hover:underline">Register here</a>
+    </p>
+  </div>
+</div>
+
+{% endblock content %}

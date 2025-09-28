@@ -1,0 +1,42 @@
+
+{% extends 'base.html' %}
+
+
+{% block content %}
+  
+<div class="max-w-6xl mx-auto px-6 py-12">
+  <!-- Product Card -->
+  <div class="bg-white shadow-lg rounded-xl overflow-hidden grid grid-cols-1 md:grid-cols-2 gap-8 p-6">
+    
+    <!-- Product Image -->
+    <div class="flex items-center justify-center">
+      <img src="{{product.image.url}}" alt="{{product.name}}"
+           class="rounded-lg object-cover w-full h-full max-h-[500px] shadow-md">
+    </div>
+
+    <!-- Product Details -->
+    <div class="flex flex-col justify-between">
+      <div>
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">{{product.name}}</h2>
+        <p class="text-gray-600 mb-6">{{product.description}}</p>
+        <span class="text-2xl font-semibold text-blue-600 mb-6 block">${{product.price}}</span>
+        <p class="text-sm text-gray-500">Added on: {{product.created_at}}</p>
+        <p class="text-sm text-gray-500">Published: {{product.is_published}}</p>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap gap-4 mt-6">
+        
+        <a href="{% url 'updateproduct' product.pk %}" class="px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">Update</a>
+        <a href="{% url 'deleteproduct' product.pk %}" class="px-6 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 transition">Delete</a>
+        <a href="{% url 'showallproducts' %}" class="px-6 py-3 border border-gray-400 text-gray-700 rounded-lg hover:bg-gray-100 transition">Back to Products</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+{% endblock content %}
+  
